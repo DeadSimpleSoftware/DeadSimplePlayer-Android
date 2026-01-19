@@ -1,0 +1,49 @@
+# deadsimpleplayer.kv - Styling for Dead Simple Player
+# Place this file in the same directory as main.py
+
+<Button>:
+    background_color: 0, 0, 0, 0  # Transparent background
+    background_normal: ''
+    background_down: ''
+    canvas.before:
+        Color:
+            rgba: 0, 0.953, 1, 0.1 if self.state == 'normal' else 0.2
+        Rectangle:
+            pos: self.pos
+            size: self.size
+        Color:
+            rgba: 0, 0.953, 1, 1  # Cyan border
+        Line:
+            rectangle: self.x, self.y, self.width, self.height
+            width: 1.5
+    color: 0, 0.953, 1, 1  # Cyan text
+    disabled_color: 0.3, 0.3, 0.3, 1
+
+<Slider>:
+    canvas:
+        Color:
+            rgba: 0.1, 0.1, 0.1, 1  # Dark background for track
+        Rectangle:
+            pos: self.x, self.center_y - 4
+            size: self.width, 8
+        Color:
+            rgba: 0, 0.953, 1, 0.3  # Cyan for filled portion
+        Rectangle:
+            pos: self.x, self.center_y - 4
+            size: (self.value - self.min) / (self.max - self.min) * self.width if self.max > self.min else 0, 8
+        Color:
+            rgba: 0, 0.953, 1, 1  # Cyan for handle
+        Rectangle:
+            pos: self.value_pos[0] - 8, self.center_y - 8
+            size: 16, 16
+
+<Label>:
+    color: 0.875, 0.875, 0.875, 1  # Light grey text
+
+<FileChooserListView>:
+    canvas.before:
+        Color:
+            rgba: 0.1, 0.1, 0.1, 1
+        Rectangle:
+            pos: self.pos
+            size: self.size
